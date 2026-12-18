@@ -38,6 +38,7 @@
 ## 功能
 
 - [Install and config](./install-and-config.md) 覆盖本地安装、插件行、14 模型兜底快照与插件加载路径。
+- [Release and version](./release-and-version.md) 覆盖 `package.json` 版本、`vX.Y.Z` tag、GitHub Release 与 Magpie 远程安装更新。
 - [Sign in](./sign-in.md) 覆盖 OAuth PKCE 登录、API Key 登录、登出、拒绝授权、userinfo 不可用。
 - [Models and routing](./models-and-routing.md) 覆盖实时模型列表、网关 `/v1/models`、三种客户端接口、首发额度 API Key 过滤、上游故障与凭证失效。
 - [Usage and quota](./usage-and-quota.md) 覆盖 Pro 窗口、Launch allowance、past due、无套餐、耗尽、失效与 5xx。

@@ -63,6 +63,10 @@ control-omp-pass doctor "$RUN_ID"
 
 证据目录由 `launch` 导出为 `$OMP_VERIFY_EVIDENCE` = `artifacts/verify-omp-pass/<RUN_ID>/`。清理只删 `/tmp` 实例，不动这里。
 
+## Release
+
+版本与发版规则见仓库 `AGENTS.md`。发版后按 [features/release-and-version.md](./features/release-and-version.md) 核对 `package.json` 版本、`vX.Y.Z` tag、GitHub Release 与远端 `main` 提交；插件页面展示日期优先取最新 Release，其次最新 tag。
+
 取证标准：
 
 - 走真实用户路径：Magpie CLI、网关 HTTP、真实插件宿主；不要 `import { _internal }`，不要替换 `fetchImpl`，不要直接改 `plugin-auth.json` 或 `plugin-providers.json` 伪造状态。
