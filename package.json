@@ -1,0 +1,31 @@
+{
+  "name": "magpie-omp-pass",
+  "version": "0.1.0",
+  "description": "OMP Pass (pass.omp.sh) provider plugin for magpie: Stencil OAuth / API Key login, plan usage windows and live models (unofficial)",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": "./index.mjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CNife/magpie-omp-pass"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "omp",
+    "omp-pass",
+    "stencil"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "icon": "https://pass.omp.sh/favicon.svg"
+  }
+}
