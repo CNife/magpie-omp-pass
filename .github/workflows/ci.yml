@@ -15,7 +15,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: Install AEL
         env:
-          AEL_VERSION: 0.2.0
+          AEL_VERSION: 0.3.0
         run: |
           curl -fsSL https://ael.sh | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"

@@ -8,7 +8,7 @@ OMP Pass（pass.omp.sh）的 magpie 供应商插件（非官方），单文件 B
 - 验证：`bun run check`（`prettier --check .`、`eslint .`、`ael check --strict`、`bun test`）；格式化 `bun run format`，单独跑规格检查用 `bun run spec`。
 - 本地钩子：`git config core.hooksPath .githooks`，pre-commit 运行 `bun run check`。
 - CI：`.github/workflows/ci.yml` 在 push `main` 与 PR 上运行同一套检查。
-- AEL CLI：安装 `curl -fsSL https://ael.sh | sh`（本地 0.2.0；CI 固定 `AEL_VERSION=0.2.0`）。
+- AEL CLI：安装 `curl -fsSL https://ael.sh | sh`；CI 固定 `AEL_VERSION=0.3.0`，需要支持 `impl.Bind.unverified` 与 `impl.Gap` 的版本。
 - 交付：Push-to-Main，直接提交并推送 `main`（不走功能分支与 PR，此约定优先于全局默认规则）。
 - 功能验证技能见 `.agents/skills/verify-omp-pass/SKILL.md`。
 - 系统规格在 `.ael/`：改动前读 `ael contract <file>`，改代码或绑定后跑 `ael check --strict`，签名或验证器变化用 `ael pin` 更新并复核。
