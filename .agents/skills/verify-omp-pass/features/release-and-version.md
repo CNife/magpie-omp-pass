@@ -23,7 +23,7 @@ Preconditions:
 - 发版改动已提交并推送 `main`。
 - 已安装 `jq`、`git` 与登录好的 `gh`。
 
-- **核对 `package.json` 版本。** 运行 `version="$(jq -r .version "$REPO/package.json")" > "$OMP_VERIFY_EVIDENCE/release-version.txt"` 并检查输出是 `X.Y.Z`。版本只在用户可见变更时递增；仅文档、CI、格式提交不递增。
+- **核对 `package.json` 版本。** 运行 `version="$(jq -r .version "$REPO/package.json")" && printf '%s\n' "$version" > "$OMP_VERIFY_EVIDENCE/release-version.txt" && cat "$OMP_VERIFY_EVIDENCE/release-version.txt"`，输出是 `X.Y.Z`。版本只在用户可见变更时递增；仅文档、CI、格式提交不递增。
 - **核对 tag 指向当前发布提交。** 运行 `git -C "$REPO" tag --points-at HEAD > "$OMP_VERIFY_EVIDENCE/release-tag.txt"`，输出含 `v$version`。
 - **核对远端 `main` 已有该提交。** 运行 `git -C "$REPO" ls-remote origin refs/heads/main` 与 `git -C "$REPO" rev-parse HEAD` 对比，commit 一致。
 - **核对 GitHub Release 已发布。** 运行 `gh release view "v$version" --json tagName,publishedAt,isDraft,isPrerelease > "$OMP_VERIFY_EVIDENCE/release-gh.json"`，退出码 `0`，`tagName` 为 `v$version`，`isDraft` 与 `isPrerelease` 为 `false`。
