@@ -15,7 +15,10 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "bun test"
+    "test": "bun test",
+    "lint": "prettier --check . && eslint .",
+    "format": "prettier --write .",
+    "check": "bun run lint && bun test"
   },
   "keywords": [
     "magpie",
@@ -27,5 +30,11 @@
   "license": "MIT",
   "magpie": {
     "icon": "https://pass.omp.sh/favicon.svg"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
   }
 }

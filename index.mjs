@@ -20,20 +20,118 @@ const REQUEST_TIMEOUT_MS = 20_000
 const USERINFO_TIMEOUT_MS = 10_000
 
 const SNAPSHOT = [
-  { id: "google/gemini-4-neon", name: "Gemini 4 Neon", poolTier: "launch", contextWindow: 1048576, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 3, output: 15, cacheRead: 0.15, cacheWrite: 3 } },
-  { id: "google/gemini-4-carbon", name: "Gemini 4 Carbon", poolTier: "featured", contextWindow: 1048576, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 4 } },
-  { id: "google/gemini-4-hydrogen", name: "Gemini 4 Hydrogen", poolTier: "featured", contextWindow: 1048576, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 1.5, output: 7.5, cacheRead: 0.075, cacheWrite: 1.5 } },
-  { id: "deepseek/deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", poolTier: "included", contextWindow: 1048576, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 0.15, output: 0.6, cacheRead: 0.003, cacheWrite: 0 } },
-  { id: "anthropic/claude-opus-5-5", name: "Claude Opus 5.5", poolTier: "featured", contextWindow: 1000000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 } },
-  { id: "anthropic/claude-fable-5-2", name: "Claude Fable 5.2", poolTier: "featured", contextWindow: 1000000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 8, output: 40, cacheRead: 0.2, cacheWrite: 10 } },
-  { id: "anthropic/claude-sonnet-5-5", name: "Claude Sonnet 5.5", poolTier: "featured", contextWindow: 1000000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 } },
-  { id: "anthropic/claude-haiku-5-5", name: "Claude Haiku 5.5", poolTier: "featured", contextWindow: 1000000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 } },
-  { id: "openai/gpt-6.3-astra", name: "GPT-6.3 Astra", poolTier: "featured", contextWindow: 1050000, capabilities: ["streaming", "tools", "vision", "reasoning", "audio"], listPrice: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 } },
-  { id: "openai/gpt-6.2-astra", name: "GPT-6.2 Astra", poolTier: "featured", contextWindow: 1050000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 } },
-  { id: "openai/gpt-6-astra", name: "GPT-6 Astra", poolTier: "featured", contextWindow: 1050000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 10, output: 50, cacheRead: 1, cacheWrite: 12.5 } },
-  { id: "openai/gpt-6.2-sol", name: "GPT-6.2 Sol", poolTier: "featured", contextWindow: 1050000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 } },
-  { id: "openai/gpt-6.1-terra", name: "GPT-6.1 Terra", poolTier: "featured", contextWindow: 1050000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 1, output: 5, cacheRead: 0.05, cacheWrite: 1.25 } },
-  { id: "openai/gpt-6-luna", name: "GPT-6 Luna", poolTier: "featured", contextWindow: 1050000, capabilities: ["streaming", "tools", "vision", "reasoning"], listPrice: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 } },
+  {
+    id: "google/gemini-4-neon",
+    name: "Gemini 4 Neon",
+    poolTier: "launch",
+    contextWindow: 1048576,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 3, output: 15, cacheRead: 0.15, cacheWrite: 3 },
+  },
+  {
+    id: "google/gemini-4-carbon",
+    name: "Gemini 4 Carbon",
+    poolTier: "featured",
+    contextWindow: 1048576,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 4 },
+  },
+  {
+    id: "google/gemini-4-hydrogen",
+    name: "Gemini 4 Hydrogen",
+    poolTier: "featured",
+    contextWindow: 1048576,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 1.5, output: 7.5, cacheRead: 0.075, cacheWrite: 1.5 },
+  },
+  {
+    id: "deepseek/deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash",
+    poolTier: "included",
+    contextWindow: 1048576,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 0.15, output: 0.6, cacheRead: 0.003, cacheWrite: 0 },
+  },
+  {
+    id: "anthropic/claude-opus-5-5",
+    name: "Claude Opus 5.5",
+    poolTier: "featured",
+    contextWindow: 1000000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
+  },
+  {
+    id: "anthropic/claude-fable-5-2",
+    name: "Claude Fable 5.2",
+    poolTier: "featured",
+    contextWindow: 1000000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 8, output: 40, cacheRead: 0.2, cacheWrite: 10 },
+  },
+  {
+    id: "anthropic/claude-sonnet-5-5",
+    name: "Claude Sonnet 5.5",
+    poolTier: "featured",
+    contextWindow: 1000000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
+  },
+  {
+    id: "anthropic/claude-haiku-5-5",
+    name: "Claude Haiku 5.5",
+    poolTier: "featured",
+    contextWindow: 1000000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+  },
+  {
+    id: "openai/gpt-6.3-astra",
+    name: "GPT-6.3 Astra",
+    poolTier: "featured",
+    contextWindow: 1050000,
+    capabilities: ["streaming", "tools", "vision", "reasoning", "audio"],
+    listPrice: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+  },
+  {
+    id: "openai/gpt-6.2-astra",
+    name: "GPT-6.2 Astra",
+    poolTier: "featured",
+    contextWindow: 1050000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+  },
+  {
+    id: "openai/gpt-6-astra",
+    name: "GPT-6 Astra",
+    poolTier: "featured",
+    contextWindow: 1050000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 10, output: 50, cacheRead: 1, cacheWrite: 12.5 },
+  },
+  {
+    id: "openai/gpt-6.2-sol",
+    name: "GPT-6.2 Sol",
+    poolTier: "featured",
+    contextWindow: 1050000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
+  },
+  {
+    id: "openai/gpt-6.1-terra",
+    name: "GPT-6.1 Terra",
+    poolTier: "featured",
+    contextWindow: 1050000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 1, output: 5, cacheRead: 0.05, cacheWrite: 1.25 },
+  },
+  {
+    id: "openai/gpt-6-luna",
+    name: "GPT-6 Luna",
+    poolTier: "featured",
+    contextWindow: 1050000,
+    capabilities: ["streaming", "tools", "vision", "reasoning"],
+    listPrice: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
+  },
 ]
 
 const str = (value) => (typeof value === "string" ? value.trim() : "")
@@ -291,8 +389,10 @@ function listenLoopback() {
   })
 }
 
-const htmlPage = (text) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>OMP Pass</title></head><body><p>${text}</p></body></html>`
-const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])
+const htmlPage = (text) =>
+  `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>OMP Pass</title></head><body><p>${text}</p></body></html>`
+const escapeHtml = (text) =>
+  String(text).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char])
 
 function waitForCallback(server, { state, timeoutMs = CALLBACK_TIMEOUT_MS, signal } = {}) {
   return new Promise((resolve, reject) => {
@@ -441,13 +541,20 @@ function createPlugin({
             const url = authorizeUrlFor(redirectUri, state, challenge)
             return {
               url,
-              instructions: "在打开的 Stencil 登录页授权 OMP Pass。完成后会自动回到 Magpie；如果浏览器没有自动打开，请手动复制上面的链接到浏览器地址栏。",
+              instructions:
+                "在打开的 Stencil 登录页授权 OMP Pass。完成后会自动回到 Magpie；如果浏览器没有自动打开，请手动复制上面的链接到浏览器地址栏。",
               method: "auto",
               callback: async (_code, { signal: callbackSignal } = {}) => {
                 relayAbort(callbackSignal)
                 try {
                   const code = await codePromise
-                  const tokens = await exchangeCode(code, { redirectUri, verifier, fetchImpl, signal: callbackSignal, timeoutMs: requestTimeoutMs })
+                  const tokens = await exchangeCode(code, {
+                    redirectUri,
+                    verifier,
+                    fetchImpl,
+                    signal: callbackSignal,
+                    timeoutMs: requestTimeoutMs,
+                  })
                   const info = await readUserinfo(tokens.access, { fetchImpl, timeoutMs: userinfoTimeoutMs })
                   return authResultFrom(info, tokens)
                 } catch (error) {
@@ -504,9 +611,10 @@ function createPlugin({
         const bearer = bearerOf(account)
         if (!bearer) return provider?.models ?? {}
         const headers = { authorization: `Bearer ${bearer}`, accept: "application/json" }
-        const usagePromise = account.type === "api"
-          ? requestJson(fetchImpl, USAGE_URL, { headers, signal, timeoutMs: requestTimeoutMs }).catch(() => null)
-          : Promise.resolve(null)
+        const usagePromise =
+          account.type === "api"
+            ? requestJson(fetchImpl, USAGE_URL, { headers, signal, timeoutMs: requestTimeoutMs }).catch(() => null)
+            : Promise.resolve(null)
         let res
         let launchGrant = false
         try {

@@ -77,7 +77,9 @@ describe("config", () => {
     expect(gemini.capabilities.input.image).toBe(true)
     expect(gemini.modalities.input).toEqual(["text", "image"])
     expect(gemini.also).toEqual(["@ai-sdk/openai", "@ai-sdk/anthropic"])
-    expect(Object.values(p.models).every((m) => JSON.stringify(m.also) === JSON.stringify(["@ai-sdk/openai", "@ai-sdk/anthropic"]))).toBe(true)
+    expect(Object.values(p.models).every((m) => JSON.stringify(m.also) === JSON.stringify(["@ai-sdk/openai", "@ai-sdk/anthropic"]))).toBe(
+      true,
+    )
     const astra = p.models["openai/gpt-6.3-astra"]
     expect(astra.capabilities.input.audio).toBe(true)
     expect(astra.capabilities.output.audio).toBe(true)
@@ -426,9 +428,7 @@ describe("OAuth PKCE", () => {
     expect(form.get("code")).toBe("auth-code-1")
     expect(form.get("redirect_uri")).toBe(redirectUri)
     expect(form.get("client_id")).toBe("omp")
-    expect(createHash("sha256").update(form.get("code_verifier")).digest("base64url")).toBe(
-      authorize.searchParams.get("code_challenge"),
-    )
+    expect(createHash("sha256").update(form.get("code_verifier")).digest("base64url")).toBe(authorize.searchParams.get("code_challenge"))
     const userinfoCall = calls.find((call) => call.url === x.USERINFO_URL)
     expect(userinfoCall.headers.authorization).toBe("Bearer acc-1")
     expect(await isClosed(callbackUrl.toString())).toBe(true)

@@ -34,12 +34,12 @@ API Key 足够用来查套餐余额；但如果当前账号还在首月（控制
 
 ## 它做什么
 
-| 部分 | 说明 |
-| --- | --- |
-| 协议 | 上游同时支持 Chat Completions、Responses 与 Anthropic Messages（`https://cloud.stencil.so/v1`）；插件把三者都声明在模型上，下游用 `/v1/chat/completions`、`/v1/responses` 或 `/v1/messages` 连接时由 Magpie 直接按原协议转发，其它协议（如 Gemini）由 Magpie 转换为 Chat Completions |
-| 模型 | 当前账号 `GET /v1/models` 返回的模型；未登录或读取失败时用插件内置的 14 个模型快照兜底 |
-| 用量卡 | 套餐名（如 `Pro`）、5 小时滚动窗口（`5-hour`）与 7 天窗口（`Weekly`）的已用百分比和重置时间；首月额外显示 `Launch allowance Active`；欠费状态显示 `Pro (past due)` |
-| 登录失效 | `/v1/usage` 或 `/v1/models` 返回 401/403 时标记重新登录；5xx 或网络错误不标失效 |
+| 部分     | 说明                                                                                                                                                                                                                                                                                 |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 协议     | 上游同时支持 Chat Completions、Responses 与 Anthropic Messages（`https://cloud.stencil.so/v1`）；插件把三者都声明在模型上，下游用 `/v1/chat/completions`、`/v1/responses` 或 `/v1/messages` 连接时由 Magpie 直接按原协议转发，其它协议（如 Gemini）由 Magpie 转换为 Chat Completions |
+| 模型     | 当前账号 `GET /v1/models` 返回的模型；未登录或读取失败时用插件内置的 14 个模型快照兜底                                                                                                                                                                                               |
+| 用量卡   | 套餐名（如 `Pro`）、5 小时滚动窗口（`5-hour`）与 7 天窗口（`Weekly`）的已用百分比和重置时间；首月额外显示 `Launch allowance Active`；欠费状态显示 `Pro (past due)`                                                                                                                   |
+| 登录失效 | `/v1/usage` 或 `/v1/models` 返回 401/403 时标记重新登录；5xx 或网络错误不标失效                                                                                                                                                                                                      |
 
 ## 它读的接口
 
@@ -56,8 +56,9 @@ API Key 足够用来查套餐余额；但如果当前账号还在首月（控制
 - API Key 的首月限制来自上游的 `grant_client_restricted`，仅靠插件无法绕过；要使用全部模型请走 Stencil 账号登录；
 - 插件依赖 Stencil 继续接受公共客户端 `client_id=omp` 通过第三方本机回环地址做 PKCE 登录；若上游收紧，仍可用 API Key 查余额与调用 DeepSeek。
 
-## 测试
+## 开发与测试
 
 ```sh
-bun test
+bun run check   # prettier + eslint + bun test
+bun run format  # 格式化
 ```
