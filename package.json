@@ -18,7 +18,8 @@
     "test": "bun test",
     "lint": "prettier --check . && eslint .",
     "format": "prettier --write .",
-    "check": "bun run lint && bun test"
+    "spec": "ael check --strict",
+    "check": "bun run lint && bun run spec && bun test"
   },
   "keywords": [
     "magpie",

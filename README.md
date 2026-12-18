@@ -59,6 +59,6 @@ API Key 足够用来查套餐余额；但如果当前账号还在首月（控制
 ## 开发与测试
 
 ```sh
-bun run check   # prettier + eslint + bun test
+bun run check   # prettier + eslint + ael check + bun test
 bun run format  # 格式化
 ```
