@@ -19,4 +19,4 @@ OMP Pass（pass.omp.sh）的 magpie 供应商插件（非官方），单文件 B
 
 ## 按需参考
 
-- 术语与跨仓库架构决策遵循 `domain-modeling`（`GLOSSARY[-MAP].md`、`docs/adr/`）；本仓库的组件边界、不变量与设计决策以 `.ael/` 为准。
+- 本仓库的组件边界、不变量与架构决策以 `.ael/` 为准（已替代 `docs/adr/`）；新增或统一业务术语时按 `domain-modeling` 维护 `GLOSSARY.md`（尚无则懒创建）。
