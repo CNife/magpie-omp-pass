@@ -1,0 +1,568 @@
+{
+  "entities": {
+    "requirement.credential_expiry_semantics": {
+      "verifier_symbols": {
+        "index.test::models::marks_401_and_403_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "3181b50425b3baa020ddb1b52baad57f7d46d33c1e1e71d71ed9b5f4a1d86481"
+        },
+        "index.test::refresh::does_not_mark_5xx_refresh_failures_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "ce01e417fdb69bcff8fdf6f5919de0449c3f9f341031f2c716b0755f8af1aefd"
+        },
+        "index.test::refresh::marks_invalid_grant_and_missing_refresh_tokens_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "0cca1f820b45d84d77c91b3c65350ada2b320a628f0ea3c0c16bf49552d82c41"
+        },
+        "index.test::usage::keeps_the_sign_in_on_5xx_network_errors_and_non_json_answers": {
+          "file": "index.test.mjs",
+          "body_hash": "ce2288f4b707ac000c409e0ab967a1a19a51be623b81254e45f35168cf79948f"
+        },
+        "index.test::usage::marks_401_and_403_as_expired_without_windows": {
+          "file": "index.test.mjs",
+          "body_hash": "9504616c3a7d97f528c0b145d58e917960333a651111440c41139e3147523ad3"
+        }
+      }
+    },
+    "requirement.credential_loading": {
+      "verifier_symbols": {
+        "index.test::loader::maps_oauth_access_tokens_and_api_keys_onto_the_openai_compatible_base": {
+          "file": "index.test.mjs",
+          "body_hash": "8f5c25a13f34cb24cc35b1659c5a073bb0088b9ba7effd19b9495b4f918a0283"
+        }
+      }
+    },
+    "requirement.launch_grant_model_filter": {
+      "verifier_symbols": {
+        "index.test::models::filters_an_api_key_account_to_included_models_while_the_launch_grant_is_active": {
+          "file": "index.test.mjs",
+          "body_hash": "68b1a8abe21e03a5106599f77ef6da196ec858ead40a8b37e6ddf5bcdc432f77"
+        },
+        "index.test::models::keeps_all_models_for_an_api_key_once_the_launch_grant_is_inactive_or_unreadable": {
+          "file": "index.test.mjs",
+          "body_hash": "05efb4b4d12945aeddb389cb2bc89d5987e9bd1318e6439cc8241a1490bcd1c8"
+        }
+      }
+    },
+    "requirement.live_model_catalog": {
+      "verifier_symbols": {
+        "index.test::models::keeps_the_previous_model_list_on_other_failures": {
+          "file": "index.test.mjs",
+          "body_hash": "1a86c342990e5a3b52af66ab410dbb8325972135e1f57dc080965fa3e118d3af"
+        },
+        "index.test::models::maps_live_models_and_uses_the_oauth_token_without_an_extra_usage_call": {
+          "file": "index.test.mjs",
+          "body_hash": "aaeda11db5fe8230d743a6f00cfb8740f2eb032fabe029eb357fb4f2b1f7ed58"
+        }
+      }
+    },
+    "requirement.oauth_signin": {
+      "verifier_symbols": {
+        "index.test::oauth_pkce::creates_a_base64url_verifier_and_its_s256_challenge": {
+          "file": "index.test.mjs",
+          "body_hash": "7ac6960b6623a41545ec8c128fd42e763c86ee4997a9522e210dc22e1bff1bb1"
+        },
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        },
+        "index.test::oauth_pkce::still_signs_in_when_userinfo_is_unavailable": {
+          "file": "index.test.mjs",
+          "body_hash": "1cf6fc82ccb837d29fb888af0f13c9edfb612700a79e7cb94ab9e5877e58967a"
+        }
+      }
+    },
+    "requirement.provider_registration": {
+      "verifier_symbols": {
+        "index.test::config::declares_the_omp_pass_provider_with_the_14_model_fallback_snapshot": {
+          "file": "index.test.mjs",
+          "body_hash": "876a8853c28887dc5d61f3f640cbc9a7db4583c953a024d3fe980be20d45e2b0"
+        },
+        "index.test::config::keeps_user_configured_name_npm_api_and_extra_models": {
+          "file": "index.test.mjs",
+          "body_hash": "b0904855dbadfa74f33f31e10bb1d094a0c9c2f1425149545673d365049b10f3"
+        }
+      }
+    },
+    "requirement.repeatable_local_verification": {
+      "verifier_files": {
+        ".agents/skills/verify-omp-pass/features/install-and-config.md": {
+          "content_hash": "c6233f25d284cb61ea4e0f85770cb64aa4a62d257a58d21a990a49f18879a124"
+        },
+        ".agents/skills/verify-omp-pass/features/sign-in.md": {
+          "content_hash": "714948e109bd75b497ddc5208428cf638927b5e0fa735b243810fe1b92513cf6"
+        }
+      }
+    },
+    "requirement.token_renewal": {
+      "verifier_symbols": {
+        "index.test::refresh::keeps_the_old_refresh_token_when_the_server_does_not_rotate_it": {
+          "file": "index.test.mjs",
+          "body_hash": "6707039252bef1244b1ff034d7a047c78c3634eac49bd672a5da4bc24def449b"
+        },
+        "index.test::refresh::rotates_refresh_tokens_and_returns_a_fresh_access_token": {
+          "file": "index.test.mjs",
+          "body_hash": "9c08da6a3223c8f2cc31ae11e995feecbeb5ee5e36433d3f4c7cf1110699fc12"
+        }
+      }
+    },
+    "requirement.usage_windows_card": {
+      "verifier_symbols": {
+        "index.test::usage::handles_zero_usage_with_null_resetsat_and_adds_the_launch_allowance_aside": {
+          "file": "index.test.mjs",
+          "body_hash": "425ea58082f6e9b599b89efd829f18d45738248b2d30bec9647203a3d959ec1d"
+        },
+        "index.test::usage::keeps_plan_and_windows_for_past_due_and_marks_it_in_the_plan_text": {
+          "file": "index.test.mjs",
+          "body_hash": "2831e28f49dda25b87ef9d817f9e7d416a3f853c87f2695efee2dca5436abe05"
+        },
+        "index.test::usage::maps_active_pro_plan_windows_and_identifies_the_account": {
+          "file": "index.test.mjs",
+          "body_hash": "d22022e44bfd7048c1c9d541b13c158435e5d95c88c35c7bc23745914aa23d9e"
+        },
+        "index.test::usage::returns_no_active_pass_for_none_and_canceled_plans": {
+          "file": "index.test.mjs",
+          "body_hash": "c52fd7427b6bf4c3fe20cc08cf4d3ebae4a26e00d787e30938e0de9a4b4e043e"
+        }
+      }
+    },
+    "constraint.oauth_loopback_only": {
+      "verifier_symbols": {
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        }
+      }
+    },
+    "constraint.preserve_user_config": {
+      "verifier_symbols": {
+        "index.test::config::keeps_user_configured_name_npm_api_and_extra_models": {
+          "file": "index.test.mjs",
+          "body_hash": "b0904855dbadfa74f33f31e10bb1d094a0c9c2f1425149545673d365049b10f3"
+        }
+      }
+    },
+    "invariant.expired_only_on_auth_rejection": {
+      "verifier_symbols": {
+        "index.test::models::keeps_the_previous_model_list_on_other_failures": {
+          "file": "index.test.mjs",
+          "body_hash": "1a86c342990e5a3b52af66ab410dbb8325972135e1f57dc080965fa3e118d3af"
+        },
+        "index.test::models::marks_401_and_403_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "3181b50425b3baa020ddb1b52baad57f7d46d33c1e1e71d71ed9b5f4a1d86481"
+        },
+        "index.test::refresh::does_not_mark_5xx_refresh_failures_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "ce01e417fdb69bcff8fdf6f5919de0449c3f9f341031f2c716b0755f8af1aefd"
+        },
+        "index.test::refresh::marks_invalid_grant_and_missing_refresh_tokens_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "0cca1f820b45d84d77c91b3c65350ada2b320a628f0ea3c0c16bf49552d82c41"
+        },
+        "index.test::usage::keeps_the_sign_in_on_5xx_network_errors_and_non_json_answers": {
+          "file": "index.test.mjs",
+          "body_hash": "ce2288f4b707ac000c409e0ab967a1a19a51be623b81254e45f35168cf79948f"
+        },
+        "index.test::usage::marks_401_and_403_as_expired_without_windows": {
+          "file": "index.test.mjs",
+          "body_hash": "9504616c3a7d97f528c0b145d58e917960333a651111440c41139e3147523ad3"
+        }
+      }
+    },
+    "invariant.listener_closed_after_signin": {
+      "verifier_symbols": {
+        "index.test::oauth_pkce::cancels_and_cleans_up_when_the_callback_signal_aborts": {
+          "file": "index.test.mjs",
+          "body_hash": "c2a84f2733730b12e7740cb87748e559101af591274ef276d52f9756b1cb79b5"
+        },
+        "index.test::oauth_pkce::fails_when_the_provider_sends_an_oauth_error": {
+          "file": "index.test.mjs",
+          "body_hash": "37d4d684ac47cb4550a2c9ec462d36eb6b629224bf58031553b335c7e72921c4"
+        },
+        "index.test::oauth_pkce::rejects_a_mismatched_state_without_ending_the_wait_then_accepts_the_real_callback": {
+          "file": "index.test.mjs",
+          "body_hash": "9c339d3df374dd2cd4d74700f6a5958cb2dc5ed93894d423486ca6f67ebc9a0d"
+        },
+        "index.test::oauth_pkce::reports_token_exchange_failure_after_the_callback": {
+          "file": "index.test.mjs",
+          "body_hash": "1b80b1c000ec32cac144cf33809ff068f7fb4d3acf55e9257475f2def6d5928d"
+        },
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        },
+        "index.test::oauth_pkce::times_out_waiting_for_the_browser_and_closes_the_listener": {
+          "file": "index.test.mjs",
+          "body_hash": "2cce8370328e21c5d3f9833faba64ddbcca05c764365a7c7f9c911323de05b64"
+        }
+      }
+    },
+    "invariant.no_upstream_call_without_credential": {
+      "verifier_symbols": {
+        "index.test::models::keeps_the_previous_model_list_on_other_failures": {
+          "file": "index.test.mjs",
+          "body_hash": "1a86c342990e5a3b52af66ab410dbb8325972135e1f57dc080965fa3e118d3af"
+        },
+        "index.test::usage::reports_a_missing_credential_without_calling_upstream": {
+          "file": "index.test.mjs",
+          "body_hash": "4ab75e1983db43b9005a6b0c34f8a61f414f62dcd5c11567070f9e6383ae8956"
+        }
+      }
+    },
+    "invariant.oauth_state_match": {
+      "verifier_symbols": {
+        "index.test::oauth_pkce::rejects_a_mismatched_state_without_ending_the_wait_then_accepts_the_real_callback": {
+          "file": "index.test.mjs",
+          "body_hash": "9c339d3df374dd2cd4d74700f6a5958cb2dc5ed93894d423486ca6f67ebc9a0d"
+        }
+      }
+    },
+    "invariant.usage_percent_within_range": {
+      "verifier_symbols": {
+        "index.test::usage::shows_exhausted_windows_as_100_and_clamps_fractional_values": {
+          "file": "index.test.mjs",
+          "body_hash": "185260c69973fb0237bbd69dc78c8556bb39b428bebb2cffa307c37dbe4b3db2"
+        },
+        "index.test::usage::skips_malformed_windows_without_failing_the_whole_read": {
+          "file": "index.test.mjs",
+          "body_hash": "8b488fd7fb9524b6accd96f0fb67940ac753785939aa066502319ebed9fa0ef5"
+        }
+      }
+    },
+    "invariant.valid_model_list_or_fallback": {
+      "verifier_symbols": {
+        "index.test::models::keeps_the_previous_model_list_on_other_failures": {
+          "file": "index.test.mjs",
+          "body_hash": "1a86c342990e5a3b52af66ab410dbb8325972135e1f57dc080965fa3e118d3af"
+        }
+      }
+    },
+    "component.omp_pass_plugin": {
+      "signatures": {
+        "index::bearerOf": {
+          "file": "index.mjs",
+          "signature_hash": "cc8cc8efcae09ebc751b0baf5f4d36692972fe13cfbc4904f10e82f4021db1b3"
+        },
+        "index::createPlugin": {
+          "file": "index.mjs",
+          "signature_hash": "b4b5d8d7433d68a406697b5c5acb1f18f2e2d6267034719377056f50a761a2e7"
+        },
+        "index::requestJson": {
+          "file": "index.mjs",
+          "signature_hash": "fd772f5a5bbd3a38399692a6222076215731f18c4b330f9630ba773c1c7ca3ce"
+        },
+        "index::requestSignal": {
+          "file": "index.mjs",
+          "signature_hash": "289d246c4ad414bd959f384ae69afc9f8690d71e21d945d7a57970c4c5cf2e2d"
+        }
+      }
+    },
+    "state.model_catalog::snapshot_catalog": {
+      "signatures": {
+        "index::SNAPSHOT": {
+          "file": "index.mjs",
+          "signature_hash": "f9ae766ead087c2c2dcb9ba506496c30d154ee6489370f1e60c86456faa6b06f"
+        }
+      }
+    },
+    "operation.config_surface::declare_provider": {
+      "verifier_symbols": {
+        "index.test::config::declares_the_omp_pass_provider_with_the_14_model_fallback_snapshot": {
+          "file": "index.test.mjs",
+          "body_hash": "876a8853c28887dc5d61f3f640cbc9a7db4583c953a024d3fe980be20d45e2b0"
+        },
+        "index.test::config::keeps_user_configured_name_npm_api_and_extra_models": {
+          "file": "index.test.mjs",
+          "body_hash": "b0904855dbadfa74f33f31e10bb1d094a0c9c2f1425149545673d365049b10f3"
+        }
+      }
+    },
+    "operation.config_surface::load_auth": {
+      "verifier_symbols": {
+        "index.test::loader::maps_oauth_access_tokens_and_api_keys_onto_the_openai_compatible_base": {
+          "file": "index.test.mjs",
+          "body_hash": "8f5c25a13f34cb24cc35b1659c5a073bb0088b9ba7effd19b9495b4f918a0283"
+        }
+      }
+    },
+    "operation.model_catalog::boot_defaults": {
+      "signatures": {
+        "index::bootModels": {
+          "file": "index.mjs",
+          "signature_hash": "c79fbc234b003992ac64701a8a653f9d4dd5682bd9ffc12af7f7d6806f65292c"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::config::declares_the_omp_pass_provider_with_the_14_model_fallback_snapshot": {
+          "file": "index.test.mjs",
+          "body_hash": "876a8853c28887dc5d61f3f640cbc9a7db4583c953a024d3fe980be20d45e2b0"
+        }
+      }
+    },
+    "operation.model_catalog::map_model_row": {
+      "signatures": {
+        "index::rowOfModel": {
+          "file": "index.mjs",
+          "signature_hash": "be7330da94263e9c0175136be840b7c0aa32bd0b9857e383fdac11a89e241760"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::config::declares_the_omp_pass_provider_with_the_14_model_fallback_snapshot": {
+          "file": "index.test.mjs",
+          "body_hash": "876a8853c28887dc5d61f3f640cbc9a7db4583c953a024d3fe980be20d45e2b0"
+        },
+        "index.test::models::maps_live_models_and_uses_the_oauth_token_without_an_extra_usage_call": {
+          "file": "index.test.mjs",
+          "body_hash": "aaeda11db5fe8230d743a6f00cfb8740f2eb032fabe029eb357fb4f2b1f7ed58"
+        }
+      }
+    },
+    "operation.model_catalog::resolve_models": {
+      "signatures": {
+        "index::modelsFromData": {
+          "file": "index.mjs",
+          "signature_hash": "5f6587afcd12455627073c23be847ed932e5e1b5df0e597e98a914d5bd84afc9"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::models::filters_an_api_key_account_to_included_models_while_the_launch_grant_is_active": {
+          "file": "index.test.mjs",
+          "body_hash": "68b1a8abe21e03a5106599f77ef6da196ec858ead40a8b37e6ddf5bcdc432f77"
+        },
+        "index.test::models::keeps_all_models_for_an_api_key_once_the_launch_grant_is_inactive_or_unreadable": {
+          "file": "index.test.mjs",
+          "body_hash": "05efb4b4d12945aeddb389cb2bc89d5987e9bd1318e6439cc8241a1490bcd1c8"
+        },
+        "index.test::models::keeps_the_previous_model_list_on_other_failures": {
+          "file": "index.test.mjs",
+          "body_hash": "1a86c342990e5a3b52af66ab410dbb8325972135e1f57dc080965fa3e118d3af"
+        },
+        "index.test::models::maps_live_models_and_uses_the_oauth_token_without_an_extra_usage_call": {
+          "file": "index.test.mjs",
+          "body_hash": "aaeda11db5fe8230d743a6f00cfb8740f2eb032fabe029eb357fb4f2b1f7ed58"
+        },
+        "index.test::models::marks_401_and_403_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "3181b50425b3baa020ddb1b52baad57f7d46d33c1e1e71d71ed9b5f4a1d86481"
+        }
+      }
+    },
+    "operation.oauth_login::assemble_auth": {
+      "signatures": {
+        "index::authResultFrom": {
+          "file": "index.mjs",
+          "signature_hash": "20e4ee0320574d59e6862c7d659186a8259e89afe532cdd595192c7a4f4971a8"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        },
+        "index.test::oauth_pkce::still_signs_in_when_userinfo_is_unavailable": {
+          "file": "index.test.mjs",
+          "body_hash": "1cf6fc82ccb837d29fb888af0f13c9edfb612700a79e7cb94ab9e5877e58967a"
+        }
+      }
+    },
+    "operation.oauth_login::begin_login": {
+      "signatures": {
+        "index::authorizeUrlFor": {
+          "file": "index.mjs",
+          "signature_hash": "d25354cb46f390bc4b36183d9704d64e2e59c9a5bd0d9f56945db3846f62ad3b"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        }
+      }
+    },
+    "operation.oauth_login::create_pkce": {
+      "signatures": {
+        "index::pkcePair": {
+          "file": "index.mjs",
+          "signature_hash": "afd90a5b280151872825dfa3eb32e353737b99af42f859b6c3fd66afd2cf888e"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::oauth_pkce::creates_a_base64url_verifier_and_its_s256_challenge": {
+          "file": "index.test.mjs",
+          "body_hash": "7ac6960b6623a41545ec8c128fd42e763c86ee4997a9522e210dc22e1bff1bb1"
+        }
+      }
+    },
+    "operation.oauth_login::exchange_code": {
+      "signatures": {
+        "index::exchangeCode": {
+          "file": "index.mjs",
+          "signature_hash": "0330c22e6d5ba1e1c7ba067d09698bc3180c67667ce88bd43ed1d16034972abd"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::oauth_pkce::reports_token_exchange_failure_after_the_callback": {
+          "file": "index.test.mjs",
+          "body_hash": "1b80b1c000ec32cac144cf33809ff068f7fb4d3acf55e9257475f2def6d5928d"
+        },
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        }
+      }
+    },
+    "operation.oauth_login::read_userinfo": {
+      "signatures": {
+        "index::readUserinfo": {
+          "file": "index.mjs",
+          "signature_hash": "aad29a024e25f8b700f8a45d565b2714baa9ad9468f0f43fd7e2a541cbb116f9"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::oauth_pkce::still_signs_in_when_userinfo_is_unavailable": {
+          "file": "index.test.mjs",
+          "body_hash": "1cf6fc82ccb837d29fb888af0f13c9edfb612700a79e7cb94ab9e5877e58967a"
+        }
+      }
+    },
+    "operation.oauth_login::refresh_token": {
+      "signatures": {
+        "index::refreshAuth": {
+          "file": "index.mjs",
+          "signature_hash": "1f79dd2d5a4dca418b62070c6d314f6f564a05e58047fbd51fedb4c92fd97fc6"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::refresh::does_not_mark_5xx_refresh_failures_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "ce01e417fdb69bcff8fdf6f5919de0449c3f9f341031f2c716b0755f8af1aefd"
+        },
+        "index.test::refresh::keeps_the_old_refresh_token_when_the_server_does_not_rotate_it": {
+          "file": "index.test.mjs",
+          "body_hash": "6707039252bef1244b1ff034d7a047c78c3634eac49bd672a5da4bc24def449b"
+        },
+        "index.test::refresh::marks_invalid_grant_and_missing_refresh_tokens_as_expired": {
+          "file": "index.test.mjs",
+          "body_hash": "0cca1f820b45d84d77c91b3c65350ada2b320a628f0ea3c0c16bf49552d82c41"
+        },
+        "index.test::refresh::rotates_refresh_tokens_and_returns_a_fresh_access_token": {
+          "file": "index.test.mjs",
+          "body_hash": "9c08da6a3223c8f2cc31ae11e995feecbeb5ee5e36433d3f4c7cf1110699fc12"
+        }
+      }
+    },
+    "operation.oauth_login::wait_callback": {
+      "signatures": {
+        "index::waitForCallback": {
+          "file": "index.mjs",
+          "signature_hash": "cbdf695704a873e87586660c5e0a25b20ed723df37c1991cb1f63d0edbd8557b"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::oauth_pkce::cancels_and_cleans_up_when_the_callback_signal_aborts": {
+          "file": "index.test.mjs",
+          "body_hash": "c2a84f2733730b12e7740cb87748e559101af591274ef276d52f9756b1cb79b5"
+        },
+        "index.test::oauth_pkce::fails_when_the_provider_sends_an_oauth_error": {
+          "file": "index.test.mjs",
+          "body_hash": "37d4d684ac47cb4550a2c9ec462d36eb6b629224bf58031553b335c7e72921c4"
+        },
+        "index.test::oauth_pkce::rejects_a_mismatched_state_without_ending_the_wait_then_accepts_the_real_callback": {
+          "file": "index.test.mjs",
+          "body_hash": "9c339d3df374dd2cd4d74700f6a5958cb2dc5ed93894d423486ca6f67ebc9a0d"
+        },
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        },
+        "index.test::oauth_pkce::times_out_waiting_for_the_browser_and_closes_the_listener": {
+          "file": "index.test.mjs",
+          "body_hash": "2cce8370328e21c5d3f9833faba64ddbcca05c764365a7c7f9c911323de05b64"
+        }
+      }
+    },
+    "operation.usage_card::query_usage": {
+      "verifier_symbols": {
+        "index.test::usage::keeps_the_sign_in_on_5xx_network_errors_and_non_json_answers": {
+          "file": "index.test.mjs",
+          "body_hash": "ce2288f4b707ac000c409e0ab967a1a19a51be623b81254e45f35168cf79948f"
+        },
+        "index.test::usage::maps_active_pro_plan_windows_and_identifies_the_account": {
+          "file": "index.test.mjs",
+          "body_hash": "d22022e44bfd7048c1c9d541b13c158435e5d95c88c35c7bc23745914aa23d9e"
+        },
+        "index.test::usage::marks_401_and_403_as_expired_without_windows": {
+          "file": "index.test.mjs",
+          "body_hash": "9504616c3a7d97f528c0b145d58e917960333a651111440c41139e3147523ad3"
+        },
+        "index.test::usage::reports_a_missing_credential_without_calling_upstream": {
+          "file": "index.test.mjs",
+          "body_hash": "4ab75e1983db43b9005a6b0c34f8a61f414f62dcd5c11567070f9e6383ae8956"
+        }
+      }
+    },
+    "operation.usage_card::shape_usage": {
+      "signatures": {
+        "index::usageFromBody": {
+          "file": "index.mjs",
+          "signature_hash": "2f5dc79064460da18ce3a446b737914eaf5853185886e13d401639b9cf654185"
+        }
+      },
+      "verifier_symbols": {
+        "index.test::usage::handles_zero_usage_with_null_resetsat_and_adds_the_launch_allowance_aside": {
+          "file": "index.test.mjs",
+          "body_hash": "425ea58082f6e9b599b89efd829f18d45738248b2d30bec9647203a3d959ec1d"
+        },
+        "index.test::usage::keeps_plan_and_windows_for_past_due_and_marks_it_in_the_plan_text": {
+          "file": "index.test.mjs",
+          "body_hash": "2831e28f49dda25b87ef9d817f9e7d416a3f853c87f2695efee2dca5436abe05"
+        },
+        "index.test::usage::returns_no_active_pass_for_none_and_canceled_plans": {
+          "file": "index.test.mjs",
+          "body_hash": "c52fd7427b6bf4c3fe20cc08cf4d3ebae4a26e00d787e30938e0de9a4b4e043e"
+        },
+        "index.test::usage::shows_exhausted_windows_as_100_and_clamps_fractional_values": {
+          "file": "index.test.mjs",
+          "body_hash": "185260c69973fb0237bbd69dc78c8556bb39b428bebb2cffa307c37dbe4b3db2"
+        },
+        "index.test::usage::skips_malformed_windows_without_failing_the_whole_read": {
+          "file": "index.test.mjs",
+          "body_hash": "8b488fd7fb9524b6accd96f0fb67940ac753785939aa066502319ebed9fa0ef5"
+        }
+      }
+    },
+    "operation.verification_harness::serve_mock_boundary": {
+      "signatures": {
+        ".agents::skills::verify-omp-pass::scripts::mock-stencil::allowed": {
+          "file": ".agents/skills/verify-omp-pass/scripts/mock-stencil.mjs",
+          "signature_hash": "6002e7746a9bf55108c45702708721d56662b3d07924ab09d96a4e5cc9d62123"
+        },
+        ".agents::skills::verify-omp-pass::scripts::mock-stencil::api": {
+          "file": ".agents/skills/verify-omp-pass/scripts/mock-stencil.mjs",
+          "signature_hash": "08c4a10495169109921c633123dccb400d13773d285a620ca27dac6f4a74e35c"
+        },
+        ".agents::skills::verify-omp-pass::scripts::mock-stencil::defaultModels": {
+          "file": ".agents/skills/verify-omp-pass/scripts/mock-stencil.mjs",
+          "signature_hash": "504225c95dff955f2a6c33d376e6b380a9fcb5cd099b4d9422d8117e57935c3e"
+        }
+      }
+    },
+    "flow.oauth_signin_flow": {
+      "verifier_symbols": {
+        "index.test::oauth_pkce::rejects_a_mismatched_state_without_ending_the_wait_then_accepts_the_real_callback": {
+          "file": "index.test.mjs",
+          "body_hash": "9c339d3df374dd2cd4d74700f6a5958cb2dc5ed93894d423486ca6f67ebc9a0d"
+        },
+        "index.test::oauth_pkce::starts_a_loopback_authorize_url_and_completes_the_code_exchange": {
+          "file": "index.test.mjs",
+          "body_hash": "4b4e59f9259f353aff3f9a2868762f8cd55ae0e265ffedde4a13e65370f84f6d"
+        },
+        "index.test::oauth_pkce::still_signs_in_when_userinfo_is_unavailable": {
+          "file": "index.test.mjs",
+          "body_hash": "1cf6fc82ccb837d29fb888af0f13c9edfb612700a79e7cb94ab9e5877e58967a"
+        }
+      }
+    }
+  }
+}
