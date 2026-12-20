@@ -18,6 +18,8 @@ const CALLBACK_PATH = "/callback"
 const CALLBACK_TIMEOUT_MS = 10 * 60 * 1000
 const REQUEST_TIMEOUT_MS = 20_000
 const USERINFO_TIMEOUT_MS = 10_000
+const WINDOW_SPAN_5H = 5 * 60 * 60
+const WINDOW_SPAN_7D = 7 * 24 * 60 * 60
 
 const SNAPSHOT = [
   {
@@ -213,11 +215,11 @@ function usageFromBody(body) {
   if (status === "none" || status === "canceled") return { plan: "No active omp pass", windows: [] }
   const planName = str(plan.name) || str(plan.tier) || NAME
   const windows = []
-  const addWindow = (source, name) => {
+  const addWindow = (source, name, span) => {
     const win = record(source)
     if (!finite(win.usedFraction)) return
     const used = win.state === "exhausted" ? 100 : clampPercent(win.usedFraction * 100)
-    const row = { name, used }
+    const row = { name, used, span }
     if (finite(win.resetsAt) && win.resetsAt > 0) {
       const date = new Date(win.resetsAt * 1000)
       if (!Number.isNaN(date.getTime())) row.resetsAt = date.toISOString()
@@ -225,8 +227,8 @@ function usageFromBody(body) {
     windows.push(row)
   }
   const wins = record(root.windows)
-  addWindow(wins.rolling5h, "5-hour")
-  addWindow(wins.weekly7d, "Weekly")
+  addWindow(wins.rolling5h, "5-hour", WINDOW_SPAN_5H)
+  addWindow(wins.weekly7d, "Weekly", WINDOW_SPAN_7D)
   if (plan.launchGrantActive === true) windows.push({ name: "Launch allowance", display: "Active", aside: true })
   return { plan: status === "past_due" ? `${planName} (past due)` : planName, windows }
 }

@@ -125,8 +125,8 @@ describe("usage", () => {
       plan: "Pro",
       user: "cnife",
       windows: [
-        { name: "5-hour", used: 12.5, resetsAt: new Date(1797575151 * 1000).toISOString() },
-        { name: "Weekly", used: 50, resetsAt: new Date(1798161951 * 1000).toISOString() },
+        { name: "5-hour", used: 12.5, span: 18000, resetsAt: new Date(1797575151 * 1000).toISOString() },
+        { name: "Weekly", used: 50, span: 604800, resetsAt: new Date(1798161951 * 1000).toISOString() },
       ],
     })
     expect(calls[0].url).toBe(x.USAGE_URL)
@@ -152,8 +152,8 @@ describe("usage", () => {
     expect(got.plan).toBe("Pro")
     expect(got.user).toBeUndefined()
     expect(got.windows).toEqual([
-      { name: "5-hour", used: 0 },
-      { name: "Weekly", used: 0 },
+      { name: "5-hour", used: 0, span: 18000 },
+      { name: "Weekly", used: 0, span: 604800 },
       { name: "Launch allowance", display: "Active", aside: true },
     ])
     expect("resetsAt" in got.windows[0]).toBe(false)
@@ -209,7 +209,7 @@ describe("usage", () => {
     )
     const plugin = x.createPlugin({ fetchImpl: impl })
     const got = await plugin.auth.usage(async () => ({ type: "api", key: "sk" }), null, {})
-    expect(got.windows).toEqual([{ name: "Weekly", used: 25 }])
+    expect(got.windows).toEqual([{ name: "Weekly", used: 25, span: 604800 }])
     const missing = x.createPlugin({
       fetchImpl: stubFetch(() => jsonRes(200, { plan: { status: "active", name: "Pro" } })).impl,
     })

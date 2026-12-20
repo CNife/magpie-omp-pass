@@ -110,7 +110,7 @@
       "verifier_symbols": {
         "index.test::usage::handles_zero_usage_with_null_resetsat_and_adds_the_launch_allowance_aside": {
           "file": "index.test.mjs",
-          "body_hash": "425ea58082f6e9b599b89efd829f18d45738248b2d30bec9647203a3d959ec1d"
+          "body_hash": "b8cc61f898f121bcb6de1bc51809deb2430ed738364c1288cf63b5cd58b0df54"
         },
         "index.test::usage::keeps_plan_and_windows_for_past_due_and_marks_it_in_the_plan_text": {
           "file": "index.test.mjs",
@@ -118,7 +118,7 @@
         },
         "index.test::usage::maps_active_pro_plan_windows_and_identifies_the_account": {
           "file": "index.test.mjs",
-          "body_hash": "d22022e44bfd7048c1c9d541b13c158435e5d95c88c35c7bc23745914aa23d9e"
+          "body_hash": "478bf07a985d3ed34888c6e3e8ca4e00c18d1e4fbe88854aa2974f82d49cf088"
         },
         "index.test::usage::returns_no_active_pass_for_none_and_canceled_plans": {
           "file": "index.test.mjs",
@@ -226,7 +226,7 @@
         },
         "index.test::usage::skips_malformed_windows_without_failing_the_whole_read": {
           "file": "index.test.mjs",
-          "body_hash": "8b488fd7fb9524b6accd96f0fb67940ac753785939aa066502319ebed9fa0ef5"
+          "body_hash": "adce2248c79c7cc5c2bdf9c095c39c7af2caf6a11dd09c77b574c4d4f5a3dbe2"
         }
       }
     },
@@ -490,7 +490,7 @@
         },
         "index.test::usage::maps_active_pro_plan_windows_and_identifies_the_account": {
           "file": "index.test.mjs",
-          "body_hash": "d22022e44bfd7048c1c9d541b13c158435e5d95c88c35c7bc23745914aa23d9e"
+          "body_hash": "478bf07a985d3ed34888c6e3e8ca4e00c18d1e4fbe88854aa2974f82d49cf088"
         },
         "index.test::usage::marks_401_and_403_as_expired_without_windows": {
           "file": "index.test.mjs",
@@ -512,7 +512,7 @@
       "verifier_symbols": {
         "index.test::usage::handles_zero_usage_with_null_resetsat_and_adds_the_launch_allowance_aside": {
           "file": "index.test.mjs",
-          "body_hash": "425ea58082f6e9b599b89efd829f18d45738248b2d30bec9647203a3d959ec1d"
+          "body_hash": "b8cc61f898f121bcb6de1bc51809deb2430ed738364c1288cf63b5cd58b0df54"
         },
         "index.test::usage::keeps_plan_and_windows_for_past_due_and_marks_it_in_the_plan_text": {
           "file": "index.test.mjs",
@@ -528,7 +528,7 @@
         },
         "index.test::usage::skips_malformed_windows_without_failing_the_whole_read": {
           "file": "index.test.mjs",
-          "body_hash": "8b488fd7fb9524b6accd96f0fb67940ac753785939aa066502319ebed9fa0ef5"
+          "body_hash": "adce2248c79c7cc5c2bdf9c095c39c7af2caf6a11dd09c77b574c4d4f5a3dbe2"
         }
       }
     },

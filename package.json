@@ -1,6 +1,6 @@
 {
   "name": "magpie-omp-pass",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "OMP Pass (pass.omp.sh) provider plugin for magpie: Stencil OAuth / API Key login, plan usage windows and live models (unofficial)",
   "type": "module",
   "main": "./index.mjs",
