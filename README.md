@@ -1,5 +1,11 @@
 # OMP Pass（pass.omp.sh）for magpie
 
+> **退役说明**：本插件已迁入 magpie 社区插件仓库 [magpie-community/plugins](https://github.com/magpie-community/plugins) 的 `packages/omp-pass`，对应包为 `@magpie-community/opencode-omp-pass-auth`，provider id 仍为 `omp-pass`，登录态沿用。
+>
+> 新装命令：`magpie plugin add @magpie-community/opencode-omp-pass-auth`。
+>
+> 本仓库已归档，不再更新，以下内容仅作历史参考。
+
 把 [pass.omp.sh](https://pass.omp.sh) 的 **OMP Pass** 接进 [magpie](https://github.com/yetone/magpie)：Stencil 账号登录之后，模型列表、请求和套餐用量窗口都由插件管理。
 
 非官方插件，使用的是 pass.omp.sh / Stencil Cloud 的内部接口。
